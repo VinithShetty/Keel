@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-canvas: #FBFBFD;
+  --color-ink: #0B0F19;
+  --color-muted: #6B7280;
+  --color-border: #E5E7EB;
+  --color-card: #FFFFFF;
+  --color-card-hover: #F9FAFB;
+  --color-accent: #4F46E5;
+  --color-accent-light: #EEF2FF;
+
+  --color-scope: #4F46E5;
+  --color-scope-light: #EEF2FF;
+  --color-scope-muted: #C7D2FE;
+  --color-stack: #0D9488;
+  --color-stack-light: #F0FDFA;
+  --color-stack-muted: #99F6E4;
+  --color-timeline: #D97706;
+  --color-timeline-light: #FFFBEB;
+  --color-timeline-muted: #FDE68A;
+  --color-risks: #E11D48;
+  --color-risks-light: #FFF1F2;
+  --color-risks-muted: #FECDD3;
+
+  --color-severity-high: #DC2626;
+  --color-severity-high-bg: #FEF2F2;
+  --color-severity-medium: #D97706;
+  --color-severity-medium-bg: #FFFBEB;
+  --color-severity-low: #16A34A;
+  --color-severity-low-bg: #F0FDF4;
+
+  --font-display: var(--font-space-grotesk);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+:root {
+  --radius: 12px;
+}
+
+.dark {
+  --color-canvas: #0B0F19;
+  --color-ink: #E8EAED;
+  --color-muted: #9CA3AF;
+  --color-border: #1F2937;
+  --color-card: #141825;
+  --color-card-hover: #1A1F2E;
+  --color-accent: #818CF8;
+  --color-accent-light: #1E1B4B;
+
+  --color-scope: #818CF8;
+  --color-scope-light: #1E1B4B;
+  --color-scope-muted: #3730A3;
+  --color-stack: #2DD4BF;
+  --color-stack-light: #042F2E;
+  --color-stack-muted: #115E59;
+  --color-timeline: #FBBF24;
+  --color-timeline-light: #451A03;
+  --color-timeline-muted: #92400E;
+  --color-risks: #FB7185;
+  --color-risks-light: #4C0519;
+  --color-risks-muted: #9F1239;
+
+  --color-severity-high: #F87171;
+  --color-severity-high-bg: #450A0A;
+  --color-severity-medium: #FBBF24;
+  --color-severity-medium-bg: #451A03;
+  --color-severity-low: #4ADE80;
+  --color-severity-low-bg: #052E16;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-border) 25%,
+    var(--color-card-hover) 50%,
+    var(--color-border) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+@media print {
+  body { background: white; color: black; }
+  .no-print { display: none !important; }
+}
